@@ -1,0 +1,303 @@
+/**
+ * react-activity-grid styles
+ *
+ * Developer-First, CSS Custom Property Driven.
+ * Philosophy: "We provide the activity grid. Developers provide the design."
+ */
+
+:root,
+.rag-container {
+  /* ==========================================================================
+     Semantic Activity Intensity Levels (Default: Neutral Slate Palette)
+     Override these variables at :root, on an ancestor element, or via className.
+     ========================================================================== */
+  --activity-level-0: #f1f5f9;
+  --activity-level-1: #cbd5e1;
+  --activity-level-2: #94a3b8;
+  --activity-level-3: #64748b;
+  --activity-level-4: #334155;
+
+  /* ==========================================================================
+     Dimensions & Layout
+     ========================================================================== */
+  --activity-cell-size: 12px;
+  --activity-cell-gap: 3px;
+  --activity-cell-radius: 2px;
+  --activity-weekday-width: 32px;
+
+  /* ==========================================================================
+     Typography & Element Colors
+     ========================================================================== */
+  --activity-font-size: 11px;
+  --activity-text-color: #64748b;
+  --activity-border-color: rgba(0, 0, 0, 0.07);
+
+  /* ==========================================================================
+     Tooltip Styling
+     ========================================================================== */
+  --activity-tooltip-bg: #0f172a;
+  --activity-tooltip-color: #f8fafc;
+  --activity-tooltip-border: rgba(255, 255, 255, 0.12);
+
+  /* Fallback aliases for backward compatibility with previous versions */
+  --rag-cell-size: var(--activity-cell-size);
+  --rag-cell-gap: var(--activity-cell-gap);
+  --rag-cell-radius: var(--activity-cell-radius);
+  --rag-weekday-width: var(--activity-weekday-width);
+  --rag-font-size: var(--activity-font-size);
+  --rag-text-color: var(--activity-text-color);
+  --rag-border-color: var(--activity-border-color);
+  --rag-color-level-0: var(--activity-level-0);
+  --rag-color-level-1: var(--activity-level-1);
+  --rag-color-level-2: var(--activity-level-2);
+  --rag-color-level-3: var(--activity-level-3);
+  --rag-color-level-4: var(--activity-level-4);
+  --rag-tooltip-bg: var(--activity-tooltip-bg);
+  --rag-tooltip-color: var(--activity-tooltip-color);
+  --rag-tooltip-border: var(--activity-tooltip-border);
+}
+
+/* ==========================================================================
+   Container Layout
+   ========================================================================== */
+.rag-container {
+  display: inline-block;
+  font-family: inherit;
+  font-size: var(--activity-font-size, 11px);
+  color: var(--activity-text-color, #64748b);
+  max-width: 100%;
+}
+
+.rag-scroll-wrapper {
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rag-inner {
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  user-select: none;
+}
+
+/* ==========================================================================
+   Month Header
+   ========================================================================== */
+.rag-header {
+  display: flex;
+  margin-bottom: 4px;
+}
+
+.rag-header-spacer {
+  width: var(--activity-weekday-width, 32px);
+  flex-shrink: 0;
+}
+
+.rag-header-months {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(
+    var(--activity-cell-size, 12px) + var(--activity-cell-gap, 3px)
+  );
+  height: 16px;
+}
+
+.rag-month-label {
+  font-size: var(--activity-font-size, 11px);
+  color: var(--activity-text-color, #64748b);
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Body & Grid Layout
+   ========================================================================== */
+.rag-body {
+  display: flex;
+}
+
+.rag-weekdays {
+  display: flex;
+  flex-direction: column;
+  gap: var(--activity-cell-gap, 3px);
+  width: var(--activity-weekday-width, 32px);
+  flex-shrink: 0;
+}
+
+.rag-weekday-row {
+  height: var(--activity-cell-size, 12px);
+  display: flex;
+  align-items: center;
+}
+
+.rag-weekday-label {
+  font-size: 10px;
+  line-height: 10px;
+  color: var(--activity-text-color, #64748b);
+}
+
+.rag-weekday-spacer {
+  display: block;
+  height: var(--activity-cell-size, 12px);
+}
+
+.rag-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: var(--activity-cell-gap, 3px);
+}
+
+.rag-matrix-row {
+  display: flex;
+  flex-direction: row;
+  gap: var(--activity-cell-gap, 3px);
+  height: var(--activity-cell-size, 12px);
+}
+
+/* Retained for backward compatibility */
+.rag-week-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--activity-cell-gap, 3px);
+}
+
+/* ==========================================================================
+   Cell Styling
+   ========================================================================== */
+.rag-cell {
+  width: var(--activity-cell-size, 12px);
+  height: var(--activity-cell-size, 12px);
+  border-radius: var(--activity-cell-radius, 2px);
+  border: 1px solid var(--activity-border-color, rgba(0, 0, 0, 0.07));
+  padding: 0;
+  margin: 0;
+  display: block;
+  box-sizing: border-box;
+  background-color: var(--activity-level-0, #f1f5f9);
+  cursor: pointer;
+  transition: transform 0.12s ease-in-out, outline 0.12s ease-in-out;
+}
+
+.rag-cell:hover {
+  transform: scale(1.15);
+  z-index: 2;
+}
+
+.rag-cell:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+  z-index: 3;
+}
+
+.rag-cell--pad {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  cursor: default !important;
+  pointer-events: none;
+}
+
+.rag-cell--level-0 {
+  background-color: var(--activity-level-0, #f1f5f9);
+}
+
+.rag-cell--level-1 {
+  background-color: var(--activity-level-1, #cbd5e1);
+}
+
+.rag-cell--level-2 {
+  background-color: var(--activity-level-2, #94a3b8);
+}
+
+.rag-cell--level-3 {
+  background-color: var(--activity-level-3, #64748b);
+}
+
+.rag-cell--level-4 {
+  background-color: var(--activity-level-4, #334155);
+}
+
+/* ==========================================================================
+   Footer & Legend
+   ========================================================================== */
+.rag-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  padding-left: var(--activity-weekday-width, 32px);
+  font-size: var(--activity-font-size, 11px);
+  gap: 16px;
+}
+
+.rag-summary {
+  color: var(--activity-text-color, #64748b);
+}
+
+.rag-legend {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.rag-legend-label {
+  font-size: 10px;
+  color: var(--activity-text-color, #64748b);
+}
+
+.rag-legend-swatches {
+  display: flex;
+  gap: var(--activity-cell-gap, 3px);
+  align-items: center;
+}
+
+.rag-legend-swatches .rag-cell {
+  cursor: default;
+}
+
+.rag-legend-swatches .rag-cell:hover {
+  transform: none;
+}
+
+/* ==========================================================================
+   Tooltip
+   ========================================================================== */
+.rag-tooltip {
+  position: fixed;
+  transform: translate(-50%, -100%) translateY(-6px);
+  background-color: var(--activity-tooltip-bg, #0f172a);
+  color: var(--activity-tooltip-color, #f8fafc);
+  padding: 5px 9px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 9999;
+  border: 1px solid var(--activity-tooltip-border, rgba(255, 255, 255, 0.12));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: rag-tooltip-fade 0.15s ease-out;
+}
+
+.rag-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 4px;
+  border-style: solid;
+  border-color: var(--activity-tooltip-bg, #0f172a) transparent transparent transparent;
+}
+
+@keyframes rag-tooltip-fade {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -90%) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%) translateY(-6px);
+  }
+}
