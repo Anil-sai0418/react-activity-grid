@@ -7,11 +7,11 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anilsainunna/react-activity-grid.git"
+    "url": "git+https://github.com/Anil-sai0418/react-activity-grid.git"
   },
-  "homepage": "https://github.com/anilsainunna/react-activity-grid#readme",
+  "homepage": "https://github.com/Anil-sai0418/react-activity-grid#readme",
   "bugs": {
-    "url": "https://github.com/anilsainunna/react-activity-grid/issues"
+    "url": "https://github.com/Anil-sai0418/react-activity-grid/issues"
   },
   "keywords": [
     "react",

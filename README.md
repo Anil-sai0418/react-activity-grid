@@ -309,7 +309,7 @@ Contributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) and 
 
 ```bash
 # Clone the repository
-git clone https://github.com/anilsainunna/react-activity-grid.git
+git clone https://github.com/Anil-sai0418/react-activity-grid.git
 
 # Install dependencies
 npm install
@@ -328,4 +328,4 @@ npm run build
 
 ## 📄 License
 
-[MIT](./LICENSE) © [Anil Sai Nunna](https://github.com/anilsainunna)
+[MIT](./LICENSE) © [Anil Sai Nunna](https://github.com/Anil-sai0418)

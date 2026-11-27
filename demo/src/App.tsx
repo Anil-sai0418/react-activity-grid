@@ -271,7 +271,7 @@ export default function App() {
             {/* Quick Links */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <a
-                href="https://github.com/anilsainunna/react-activity-grid"
+                href="https://github.com/Anil-sai0418/react-activity-grid"
                 target="_blank"
                 rel="noreferrer"
                 style={{
